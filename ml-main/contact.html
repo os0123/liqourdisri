@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Candy Spirits Pvt. Ltd.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8B0000;       /* Rich burgundy */
+      --primary-dark: #5a0000;  /* Darker burgundy */
+      --accent: #d4af37;        /* Metallic gold */
+      --light: #f8f5f0;         /* Cream white */
+      --dark: #1a1a1a;          /* Deep black */
+      --text: #333333;          /* Main text */
+      --text-light: #777777;    /* Secondary text */
+      --border: #e0d6c2;        /* Light beige border */
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background-color: var(--light);
+      line-height: 1.7;
+      overflow-x: hidden;
+      padding-top: 80px; /* Space for fixed navbar */
+    }
+
+    /* Fixed Navigation Bar */
+    header {
+      background: linear-gradient(135deg, var(--dark), var(--primary));
+      color: white;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    .logo-sub {
+      font-size: 0.9rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      font-size: 1.1rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover:after, .nav-link.active:after {
+      width: 100%;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .simple-hero {
+      padding: 100px 0 60px;
+      text-align: center;
+      background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.9));
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .hero-main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      animation: slideUp 1s ease-out 0.3s both;
+    }
+
+    @keyframes slideUp {
+      from { 
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-description {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      animation: slideUp 1s ease-out 0.5s both;
+    }
+
+    .divider {
+      width: 100px;
+      height: 3px;
+      background: var(--accent);
+      margin: 0 auto;
+      animation: slideUp 1s ease-out 0.7s both;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 4rem 0;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+      margin-top: 3rem;
+    }
+
+    .elegant-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+      transition: var(--transition);
+      border-top: 4px solid var(--accent);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .elegant-card.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .elegant-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-right: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Contact Info */
+    .info-item {
+      display: flex;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1.5rem;
+      color: var(--primary);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .info-content h4 {
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .info-content p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form */
+    .form-container {
+      margin-top: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .form-input, .form-textarea, select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--light);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-input:focus, .form-textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: white;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    }
+
+    .elegant-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      letter-spacing: 1px;
+    }
+
+    .elegant-btn i {
+      margin-right: 10px;
+    }
+
+    .elegant-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(139, 0, 0, 0.2);
+    }
+
+    /* Footer */
+    .premium-footer {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand {
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      color: #aaa;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    .footer-title:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .footer-nav {
+      list-style: none;
+    }
+
+    .footer-link {
+      color: #bbb;
+      margin-bottom: 1rem;
+      display: block;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      padding-left: 5px;
+    }
+
+    .contact-info {
+      list-style: none;
+    }
+
+    .contact-item {
+      color: #bbb;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .contact-item i {
+      margin-right: 1rem;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1.5rem 0;
+      text-align: center;
+    }
+
+    .copyright {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-main-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 70px;
+      }
+
+      .navbar {
+        height: 70px;
+        padding: 0.8rem 0;
+      }
+
+      .logo-main {
+        font-size: 1.5rem;
+      }
+
+      .logo-sub {
+        font-size: 0.8rem;
+      }
+
+      .hero-main-title {
+        font-size: 2rem;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        padding-top: 120px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        height: auto;
+        padding: 1rem 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-around;
+        margin-top: 1rem;
+      }
+
+      .hero-main-title {
+        font-size: 1.8rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Navigation Bar -->
+  <header class="main-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <span class="logo-main">Candy Spirits</span>
+          <span class="logo-sub">Pvt. Ltd.</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="simple-hero">
+    <div class="container">
+      <h1 class="hero-main-title">Connect With Candy Spirits</h1>
+      <p class="hero-description">Your trusted partner for premium liquor distribution in Mumbai</p>
+      <div class="divider"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-container">
+        <!-- Contact Info Card -->
+        <div class="contact-info elegant-card">
+          <div class="section-header">
+            <i class="fas fa-address-book section-icon"></i>
+            <h2 class="section-title">Contact Information</h2>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="info-content">
+              <h4>Our Office</h4>
+              <p>Jaylaxmi Premises, Khetani Estate, Sonapur Lane,<br>
+              Near Hindu Samshan Bhumi, Kurla (West),<br>
+              Mumbai-400070</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="info-content">
+              <h4>Call Us</h4>
+              <p>022-68737303</p>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="info-content">
+              <h4>Email Us</h4>
+              <p>info@candywines.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form Card -->
+        <div class="contact-form elegant-card">
+          <div class="section-header">
+            <i class="fas fa-paper-plane section-icon"></i>
+            <h2 class="section-title">Send Us a Message</h2>
+          </div>
+          <form action="#" method="POST" class="form-container">
+            <div class="form-group">
+              <label for="name">Your Name*</label>
+              <input type="text" id="name" name="name" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+              <label for="business">Business Name</label>
+              <input type="text" id="business" name="business" class="form-input">
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number*</label>
+              <input type="tel" id="phone" name="phone" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+              <label for="email">Email Address*</label>
+              <input type="email" id="email" name="email" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+              <label for="subject">Subject*</label>
+              <select id="subject" name="subject" required class="form-input">
+                <option value="" disabled selected>Select a subject</option>
+                <option value="general">General Inquiry</option>
+                <option value="order">Place an Order</option>
+                <option value="partnership">Partnership Opportunity</option>
+                <option value="event">Event Supply Inquiry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="message">Your Message*</label>
+              <textarea id="message" name="message" required class="form-textarea"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn elegant-btn">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Footer -->
+  <footer class="premium-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 class="footer-logo">Candy Spirits</h3>
+          <p class="footer-tagline">Premium liquor distribution specialists since 2005</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-nav">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h3 class="footer-title">Contact Details</h3>
+          <ul class="contact-info">
+            <li class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Jaylaxmi Premises, Kurla (W), Mumbai-400070</span>
+            </li>
+            <li class="contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>022-68737303</span>
+            </li>
+            <li class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@candywines.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2025 Candy Spirits Pvt. Ltd. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const animateOnScroll = function() {
+        const cards = document.querySelectorAll('.elegant-card');
+        
+        cards.forEach(card => {
+          const cardPosition = card.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+          
+          if(cardPosition < screenPosition) {
+            card.classList.add('animate');
+          }
+        });
+      };
+      
+      window.addEventListener('scroll', animateOnScroll);
+      animateOnScroll();
+      
+      // Add active class to current page link
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

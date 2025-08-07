@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | Candy Spirits Pvt. Ltd.</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #8B0000;       /* Rich burgundy */
+      --primary-dark: #5a0000;  /* Darker burgundy */
+      --accent: #d4af37;        /* Metallic gold */
+      --light: #f8f5f0;         /* Cream white */
+      --dark: #1a1a1a;          /* Deep black */
+      --text: #333333;          /* Main text */
+      --text-light: #777777;    /* Secondary text */
+      --border: #e0d6c2;        /* Light beige border */
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background-color: var(--light);
+      line-height: 1.7;
+      overflow-x: hidden;
+      padding-top: 80px; /* This prevents content from hiding behind fixed navbar */
+    }
+
+    /* Fixed Navigation Bar */
+    header {
+      background: linear-gradient(135deg, var(--dark), var(--primary));
+      color: white;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      height: 80px; /* Fixed navbar height */
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 1px;
+      position: relative;
+    }
+
+    .logo::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .logo:hover::after {
+      width: 100%;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Hero Header - Now starts below navbar */
+    .main-header {
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      animation: fadeIn 1.5s ease-in;
+      margin-top: -80px; /* Compensate for body padding */
+    }
+
+    /* Rest of your CSS remains the same */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .main-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      animation: slideUp 1s ease-out 0.3s both;
+    }
+
+    .main-header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+      animation: slideUp 1s ease-out 0.5s both;
+    }
+
+    @keyframes slideUp {
+      from { 
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to { 
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Content Sections */
+    .section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 3rem;
+      margin: 3rem auto;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .section.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.8rem;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    .section p {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .section ul {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .section li {
+      position: relative;
+      padding-left: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    .section li:before {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      top: 0;
+    }
+
+    /* Brand Portfolio Section */
+    .brand-portfolio {
+      margin: 2rem 0;
+    }
+
+    .brand-category {
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: var(--transition);
+    }
+
+    .brand-category.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .brand-category h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin: 1.5rem 0 1rem;
+      padding-left: 1rem;
+      border-left: 4px solid var(--accent);
+    }
+
+    /* Brand Logos Grid */
+    .brand-logos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .brand-logo {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid var(--border);
+      height: 150px;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .brand-logo.animate {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .brand-logo:hover {
+      transform: translateY(-10px) scale(1.05) !important;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      border-color: var(--accent);
+    }
+
+    .brand-logo img {
+      max-width: 100%;
+      max-height: 100px;
+      object-fit: contain;
+      filter: grayscale(30%);
+      transition: var(--transition);
+    }
+
+    .brand-logo:hover img {
+      filter: grayscale(0%);
+    }
+
+    /* Services Section */
+    .services-list li {
+      margin-bottom: 1.5rem;
+    }
+
+    .services-list li:before {
+      content: '\f054';
+      color: var(--primary);
+    }
+
+    .services-list strong {
+      color: var(--primary);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .main-header h1 {
+        font-size: 2.8rem;
+      }
+      
+      .brand-logos {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-header {
+        height: 50vh;
+      }
+      
+      .main-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .nav-links {
+        gap: 1rem;
+      }
+      
+      .section {
+        padding: 2rem;
+      }
+      
+      .brand-logos {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 1rem;
+      }
+      
+      .brand-logo {
+        height: 120px;
+        padding: 1rem;
+      }
+
+      body {
+        padding-top: 70px; /* Adjust for smaller navbar */
+      }
+
+      nav {
+        height: 70px;
+        padding: 0.8rem 0;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 0;
+        height: auto;
+      }
+      
+      .nav-links {
+        width: 100%;
+        justify-content: space-around;
+      }
+      
+      .main-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .brand-logos {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      }
+      
+      .brand-logo {
+        height: 100px;
+      }
+
+      body {
+        padding-top: 120px; /* More space for stacked navbar */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Navigation Bar -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="index.html" class="logo">Candy Spirits</a>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Header -->
+  <section class="main-header">
+    <div class="container">
+      <h1>About Candy Spirits</h1>
+      <p>Your trusted partner for premium liquor distribution in Mumbai</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- About Section -->
+    <section class="section" id="about-section">
+      <h2 class="section-title">Experts in Liquor Distribution Since 2005</h2>
+      <p>
+        We are a leading liquor distribution company based in Mumbai, specializing in the supply of premium alcoholic beverages from industry giants like <strong>Pernod Ricard</strong> and <strong>AB InBev</strong>. With a deep understanding of the local market, efficient logistics, and a commitment to compliance and customer satisfaction, we ensure your bar, retail outlet, or event is always stocked with world-class spirits and beers.
+      </p>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="section" id="brands-section">
+      <h2 class="section-title">World-Renowned Brands We Supply</h2>
+
+      <div class="brand-portfolio">
+        <div class="brand-category">
+          <h3>Pernod Ricard Portfolio:</h3>
+          <ul>
+            <li>Chivas Regal</li>
+            <li>Royal Stag</li>
+            <li>Absolut Vodka</li>
+            <li>Jameson Irish</li>
+            <li>Ballantine's</li>
+            <li>Havana Club</li>
+          </ul>
+        </div>
+
+        <div class="brand-category">
+          <h3>AB InBev Portfolio:</h3>
+          <ul>
+            <li>Budweiser</li>
+            <li>Corona</li>
+            <li>Stella Artois</li>
+            <li>Hoegaarden</li>
+            <li>Beck's</li>
+          </ul>
+        </div>
+
+        <div class="brand-logos">
+          <div class="brand-logo">
+            <img src="./brands/ChivasRegal.png" alt="Chivas Regal">
+          </div>
+          <div class="brand-logo">
+            <img src="./brands/AbsolutVodkha.webp" alt="Absolut Vodka">
+          </div>
+          <div class="brand-logo">
+            <img src="./brands/jameson1.jpg" alt="Jameson">
+          </div>
+          <div class="brand-logo">
+            <img src="./brands/budweiser1.png" alt="Budweiser">
+          </div>
+          <div class="brand-logo">
+            <img src="./brands/corona_cero.jpg" alt="Corona">
+          </div>
+          <div class="brand-logo">
+            <img src="./brands/Stella artois.webp" alt="Stella Artois">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services-section">
+      <h2 class="section-title">What We Offer</h2>
+      <ul class="services-list">
+        <li><strong>Wholesale Distribution:</strong> Timely and compliant delivery to retailers and bars.</li>
+        <li><strong>Event Supply & Logistics:</strong> Planning a corporate or private event? We supply the best brands.</li>
+        <li><strong>Custom Orders & Promotions:</strong> Tailored packages for seasonal demand and special promotions.</li>
+        <li><strong>Support & Consultation:</strong> Expert guidance on inventory planning and brand selection.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // Animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      // Animate sections when they come into view
+      const animateOnScroll = function() {
+        const sections = document.querySelectorAll('.section');
+        const brandCategories = document.querySelectorAll('.brand-category');
+        const brandLogos = document.querySelectorAll('.brand-logo');
+        
+        // Animate main sections
+        sections.forEach(section => {
+          const sectionPosition = section.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+          
+          if(sectionPosition < screenPosition) {
+            section.classList.add('animate');
+          }
+        });
+        
+        // Animate brand categories
+        brandCategories.forEach((category, index) => {
+          const categoryPosition = category.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+          
+          if(categoryPosition < screenPosition) {
+            setTimeout(() => {
+              category.classList.add('animate');
+            }, index * 200);
+          }
+        });
+        
+        // Animate brand logos with staggered delay
+        brandLogos.forEach((logo, index) => {
+          const logoPosition = logo.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+          
+          if(logoPosition < screenPosition) {
+            setTimeout(() => {
+              logo.classList.add('animate');
+            }, (index % 5) * 100);
+          }
+        });
+      };
+      
+      // Run on initial load and on scroll
+      window.addEventListener('scroll', animateOnScroll);
+      animateOnScroll();
+      
+      // Add active class to current page link
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        if (link.getAttribute('href') === currentPage) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
